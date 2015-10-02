@@ -61,7 +61,7 @@ end
 The above code snippet is taken from an actual class in my project that is over 1300 lines. Let's consider this class.  Notice that there are many different responsibilities in this class. We're mixing content-specific validations, context-independent validations, database access, business logic, and construction concerns.
 
 Let's consider what the code might look like if we were to separate a lot of these concerns out of the model. Here's one possibility:
-```
+```ruby
 class Job < ActiveRecord::Base
   belongs_to :project
   belongs_to :line
@@ -115,7 +115,7 @@ What did we do? We extracted a lot of services out of the model. The model is al
 
 I heartily recommend that if your team is disciplined enough and has a strong design sense then you could stop here. We've tried this. Our experience is that the sheer weight of the gravitational pull of the ActiveRecord API results in the model class pulling in more responsibilities. Vorpal is our experiment at breaking ActiveRecord from the models. Thus completely removing the gravitational weight from the models. So let's look at what the code might look with Vorpal:
 
-```
+```ruby
 class Job
   include Virtus.model
   include ActiveModel::Validations
