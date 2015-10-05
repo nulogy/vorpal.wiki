@@ -58,7 +58,7 @@ class Job < ActiveRecord::Base
 end
 ```
 
-The above code snippet is taken from an actual class in my project that is over 1300 lines. Let's consider this class.  Notice that there are many different responsibilities in this class. We're mixing content-specific validations, context-independent validations, database access, business logic, and construction concerns.
+The above code snippet is taken from an actual class in my project that is over 1300 lines. Let's consider this class.  Notice that there are many different responsibilities in this class. We're mixing context-specific validations, context-independent validations, database access, business logic, and construction concerns.
 
 Let's consider what the code might look like if we were to separate a lot of these concerns out of the model. Here's one possibility:
 ```ruby
